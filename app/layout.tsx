@@ -12,21 +12,34 @@ const display = Cinzel({ variable: "--font-display", subsets: ["latin"] });
 const body = Inter({ variable: "--font-body", subsets: ["latin"] });
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const siteUrl = "https://bdewev18-droid.github.io/DT-SoloQuest-website";
 
 export const metadata: Metadata = {
-  title: "Solo Quest — A Dice Throne Solo Adventure",
-  description: "Face Minion Rush and Naxarus with combat automation and AI-powered narration.",
-  metadataBase: new URL(`https://bdewev18-droid.github.io${basePath || "/"}`),
+  title: "Dice Throne — Solo Quest",
+  description: "Application compagnon solo non officielle pour Dice Throne. Modes Minion Rush et Boss Battle avec automatisation des combats.",
+  metadataBase: new URL(siteUrl),
   openGraph: {
-    title: "Solo Quest",
-    description: "Your hero. Their turn to play.",
-    images: ["/og.png"]
+    title: "Dice Throne — Solo Quest",
+    description: "Application compagnon solo non officielle pour Dice Throne. Modes Minion Rush et Boss Battle avec automatisation des combats.",
+    url: `${siteUrl}/`,
+    siteName: "Dice Throne Solo Quest",
+    images: [
+      {
+        url: `${siteUrl}/og.png`,
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Dice Throne Solo Quest — Application Compagnon Solo",
+      },
+    ],
+    locale: "fr_FR",
+    type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Solo Quest",
-    description: "A Dice Throne solo adventure.",
-    images: ["/og.png"]
+    title: "Dice Throne — Solo Quest",
+    description: "Application compagnon solo non officielle pour Dice Throne. Modes Minion Rush et Boss Battle.",
+    images: [`${siteUrl}/og.png`],
   },
   icons: {
     icon: `${basePath}/app_icon.png`,
