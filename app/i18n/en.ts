@@ -43,6 +43,8 @@ export const en = {
     android: "Android",
     webVersion: "Web version",
     administration: "Administration",
+    privacy: "Privacy Policy",
+    deleteAccount: "Delete Account",
   },
 
   home: {

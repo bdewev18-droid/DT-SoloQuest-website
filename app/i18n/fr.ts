@@ -45,6 +45,8 @@ export const fr: Translations = {
     android: "Android",
     webVersion: "Version web",
     administration: "Administration",
+    privacy: "Confidentialité",
+    deleteAccount: "Suppression de compte",
   },
 
   home: {

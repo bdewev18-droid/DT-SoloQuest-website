@@ -191,6 +191,20 @@ export default function Home() {
             <Link href="/installer">{t.footer.android}</Link>
             <Link href="/jouer">{t.footer.webVersion}</Link>
             <Link href="/admin">{t.footer.administration}</Link>
+            <a
+              href="https://bdewev18-droid.github.io/Dice-throne-Solo/privacy.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.footer.privacy}
+            </a>
+            <a
+              href="https://bdewev18-droid.github.io/Dice-throne-Solo/delete-account.html"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.footer.deleteAccount}
+            </a>
           </div>
         </div>
       </footer>
