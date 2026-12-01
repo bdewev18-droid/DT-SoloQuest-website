@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import nodemailer from "npm:nodemailer@6.9.16";
 
 const ADMIN_EMAIL = "bdewev18@gmail.com";
 const SITE_URL = "https://bdewev18-droid.github.io/DT-SoloQuest-website";
@@ -78,31 +79,29 @@ function wrapEmailLayout(title: string, badge: string, bodyHtml: string): string
 </html>`;
 }
 
-async function sendResendEmail(
-  apiKey: string,
-  from: string,
+async function sendGmailEmail(
+  appPassword: string,
   to: string,
   subject: string,
   html: string,
 ) {
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
+  const transporter = nodemailer.createTransport({
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true,
+    auth: {
+      user: ADMIN_EMAIL,
+      pass: appPassword.replace(/\s+/g, ""),
     },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      reply_to: ADMIN_EMAIL,
-      subject,
-      html,
-    }),
   });
-  if (!res.ok) {
-    const errText = await res.text();
-    throw new Error(`Resend error (${res.status}): ${errText}`);
-  }
+
+  await transporter.sendMail({
+    from: `Dice Throne Solo Quest <${ADMIN_EMAIL}>`,
+    to,
+    replyTo: ADMIN_EMAIL,
+    subject,
+    html,
+  });
 }
 
 Deno.serve(async (req) => {
@@ -111,14 +110,11 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const resendApiKey = Deno.env.get("RESEND_API_KEY");
-    const fromEmail =
-      Deno.env.get("BETA_FROM_EMAIL") ||
-      "Dice Throne Solo Quest <onboarding@resend.dev>";
+    const gmailAppPassword = Deno.env.get("GMAIL_APP_PASSWORD");
 
-    if (!resendApiKey) {
+    if (!gmailAppPassword) {
       return new Response(
-        JSON.stringify({ ok: false, error: "RESEND_API_KEY not configured" }),
+        JSON.stringify({ ok: false, error: "GMAIL_APP_PASSWORD not configured" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } },
       );
     }
@@ -194,16 +190,14 @@ Deno.serve(async (req) => {
       );
 
       await Promise.all([
-        sendResendEmail(
-          resendApiKey,
-          fromEmail,
+        sendGmailEmail(
+          gmailAppPassword,
           ADMIN_EMAIL,
           `[Solo Quest] Nouvelle inscription bêta : ${displayName} (${targetEmail})`,
           adminHtml,
         ),
-        sendResendEmail(
-          resendApiKey,
-          fromEmail,
+        sendGmailEmail(
+          gmailAppPassword,
           targetEmail,
           "Dice Throne Solo Quest — Demande de bêta bien reçue !",
           userHtml,
@@ -253,9 +247,8 @@ Deno.serve(async (req) => {
         `,
       );
 
-      await sendResendEmail(
-        resendApiKey,
-        fromEmail,
+      await sendGmailEmail(
+        gmailAppPassword,
         targetEmail,
         "Dice Throne Solo Quest — Votre accès Google Play Bêta est prêt !",
         approvedHtml,
