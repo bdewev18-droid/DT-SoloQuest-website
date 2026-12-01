@@ -184,8 +184,16 @@ export function TesterManager({ onCountsChange }: { onCountsChange?: (total: num
 
   const removeTester = async (tester: Tester) => {
     setBusy(true);
+    const cleanEmail = tester.email.trim().toLowerCase();
+    const prof = profilesByEmail[cleanEmail];
+    const targetUid = tester.user_id || prof?.id;
+
     const { error } = await supabase.from("site_testers").delete().eq("id", tester.id);
-    await supabase.from("tester_profiles").update({ status: "rejected" }).eq("email", tester.email);
+    await supabase.from("tester_profiles").delete().eq("email", cleanEmail);
+    if (targetUid) {
+      await supabase.from("tester_profiles").delete().eq("id", targetUid);
+      await supabase.from("tester_applications").delete().eq("user_id", targetUid);
+    }
     setBusy(false);
     if (error) setNotice(error.message);
     else {
