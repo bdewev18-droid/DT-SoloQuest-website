@@ -179,10 +179,14 @@ Deno.serve(async (req) => {
         <div style="padding:14px 16px;background:#1b1f2e;border:1px solid rgba(226,232,240,0.2);border-radius:12px;margin-bottom:16px;">
           <p style="margin:0 0 6px;color:#ffffff;font-weight:700;">Prochaines étapes :</p>
           <p style="margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.55;">
-            1. Votre adresse <strong>${escapeHtml(targetEmail)}</strong> va être ajoutée à la liste officielle des testeurs Google Play.<br />
-            2. Vous recevrez un <strong>nouvel e-mail dès que votre accès est validé</strong> avec le lien direct vers le Google Play Store.
+            1. Votre accès à l'<strong>Espace Testeur du site</strong> (remontée de bugs &amp; suivi du backlog) est actif dès maintenant.<br />
+            2. Votre adresse <strong>${escapeHtml(targetEmail)}</strong> va être ajoutée à la liste officielle des testeurs Google Play.<br />
+            3. Vous recevrez un <strong>nouvel e-mail dès que votre accès Play Store est validé</strong> avec le lien de téléchargement.
           </p>
         </div>
+        <a href="${SITE_URL}/espace-testeur" style="display:inline-block;padding:11px 18px;background:#ffe22d;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;margin-bottom:16px;">
+          Ouvrir l'Espace Testeur (remonter un bug) →
+        </a>
         <p style="margin:0;font-size:13px;color:#94a3b8;">
           En cas de question, vous pouvez répondre directement ou écrire à <a href="mailto:${ADMIN_EMAIL}" style="color:#ffe22d;">${ADMIN_EMAIL}</a>.
         </p>

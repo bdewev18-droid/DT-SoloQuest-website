@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useEffect, useState } from "react";
-import { supabase } from "../lib/supabase";
+import { ADMIN_EMAIL, supabase } from "../lib/supabase";
 import { useLanguage } from "./LanguageProvider";
 
 type Tester = {
@@ -9,11 +9,20 @@ type Tester = {
   display_name: string | null;
   user_id: string | null;
   status: "active" | "disabled";
+  added_by: string;
   added_at: string;
   last_login_at: string | null;
 };
 
-type PendingApplicant = {
+type TesterProfileRow = {
+  id: string;
+  email: string;
+  display_name: string | null;
+  status: string;
+  created_at?: string | null;
+};
+
+type EnrichedApplicant = {
   id: string;
   email: string;
   display_name: string | null;
@@ -23,86 +32,110 @@ type PendingApplicant = {
   motivation?: string | null;
 };
 
-export function TesterManager() {
+export function TesterManager({ onCountsChange }: { onCountsChange?: (total: number, pendingPlay: number) => void }) {
   const { t, locale } = useLanguage();
   const tm = t.testerManager;
   const dateLocale = locale === "fr" ? "fr-FR" : "en-GB";
 
   const [testers, setTesters] = useState<Tester[]>([]);
-  const [pending, setPending] = useState<PendingApplicant[]>([]);
+  const [profilesByEmail, setProfilesByEmail] = useState<Record<string, EnrichedApplicant>>({});
+  const [pendingPlay, setPendingPlay] = useState<EnrichedApplicant[]>([]);
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const [{ data, error }, { data: profilesData }, { data: appsData }] =
-      await Promise.all([
-        supabase
-          .from("site_testers")
-          .select("id,email,display_name,user_id,status,added_at,last_login_at")
-          .order("added_at", { ascending: false }),
-        supabase
-          .from("tester_profiles")
-          .select("id,email,display_name,status,created_at")
-          .eq("status", "pending")
-          .order("created_at", { ascending: false }),
-        supabase
-          .from("tester_applications")
-          .select("user_id,experience,motivation"),
-      ]);
+    const [{ data, error }, { data: profilesData }, { data: appsData }] = await Promise.all([
+      supabase
+        .from("site_testers")
+        .select("id,email,display_name,user_id,status,added_by,added_at,last_login_at")
+        .order("added_at", { ascending: false }),
+      supabase
+        .from("tester_profiles")
+        .select("id,email,display_name,status,created_at")
+        .order("created_at", { ascending: false }),
+      supabase.from("tester_applications").select("user_id,experience,motivation"),
+    ]);
+
+    const testerList = (data || []) as Tester[];
     if (error) setNotice(error.message);
-    else setTesters((data || []) as Tester[]);
+    else setTesters(testerList);
 
     const appByUser = new Map<string, { experience?: string | null; motivation?: string | null }>();
-    for (const app of (appsData || []) as Array<{ user_id: string; experience?: string | null; motivation?: string | null }>) {
+    for (const app of (appsData || []) as Array<{
+      user_id: string;
+      experience?: string | null;
+      motivation?: string | null;
+    }>) {
       appByUser.set(app.user_id, app);
     }
-    const mergedPending = ((profilesData || []) as PendingApplicant[]).map((p) => ({
-      ...p,
-      experience: appByUser.get(p.id)?.experience ?? null,
-      motivation: appByUser.get(p.id)?.motivation ?? null,
-    }));
-    setPending(mergedPending);
+
+    const byEmail: Record<string, EnrichedApplicant> = {};
+    const pendingList: EnrichedApplicant[] = [];
+
+    for (const p of (profilesData || []) as TesterProfileRow[]) {
+      const cleanEmail = p.email.trim().toLowerCase();
+      const enriched: EnrichedApplicant = {
+        ...p,
+        email: cleanEmail,
+        experience: appByUser.get(p.id)?.experience ?? null,
+        motivation: appByUser.get(p.id)?.motivation ?? null,
+      };
+      byEmail[cleanEmail] = enriched;
+      if (p.status === "pending") {
+        pendingList.push(enriched);
+      }
+    }
+
+    setProfilesByEmail(byEmail);
+    setPendingPlay(pendingList);
+    onCountsChange?.(testerList.length, pendingList.length);
   };
 
   useEffect(() => {
     void load();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const approveApplicant = async (applicant: PendingApplicant) => {
+  const sendPlayStoreInvite = async (targetEmail: string, displayName: string | null, userId?: string | null) => {
     setBusy(true);
     setNotice("");
-    const normalized = applicant.email.trim().toLowerCase();
+    const normalized = targetEmail.trim().toLowerCase();
+
     const { error: e1 } = await supabase
       .from("site_testers")
       .upsert(
         {
           email: normalized,
-          display_name: applicant.display_name,
-          user_id: applicant.id,
+          display_name: displayName,
+          ...(userId ? { user_id: userId } : {}),
           status: "active",
-          added_by: "bdewev18@gmail.com",
+          added_by: ADMIN_EMAIL,
         },
         { onConflict: "email" }
       );
-    const { error: e2 } = await supabase
-      .from("tester_profiles")
-      .update({ status: "approved" })
-      .eq("id", applicant.id);
+
+    const profileQuery = userId
+      ? supabase.from("tester_profiles").update({ status: "approved" }).eq("id", userId)
+      : supabase.from("tester_profiles").update({ status: "approved" }).eq("email", normalized);
+    const { error: e2 } = await profileQuery;
+
     if (e1 || e2) {
       setNotice((e1 || e2)!.message);
       setBusy(false);
       return;
     }
+
     const emailRes = await supabase.functions
       .invoke("send-beta-email", {
         body: {
           action: "application_approved",
           email: normalized,
-          displayName: applicant.display_name || normalized,
+          displayName: displayName || normalized,
         },
       })
       .catch((err) => ({ data: null, error: err }));
+
     setBusy(false);
     if (emailRes.error || emailRes.data?.ok === false) {
       setNotice(
@@ -111,7 +144,7 @@ export function TesterManager() {
         }`
       );
     } else {
-      setNotice(`${normalized} validé et e-mail envoyé.`);
+      setNotice(`${normalized} : invitation Google Play Store envoyée par e-mail.`);
     }
     await load();
   };
@@ -127,12 +160,9 @@ export function TesterManager() {
     setNotice("");
     const { error } = await supabase
       .from("site_testers")
-      .upsert({ email: normalized, status: "active", added_by: "bdewev18@gmail.com" }, { onConflict: "email" });
+      .upsert({ email: normalized, status: "active", added_by: ADMIN_EMAIL }, { onConflict: "email" });
     if (!error) {
-      await supabase
-        .from("tester_profiles")
-        .update({ status: "approved" })
-        .eq("email", normalized);
+      await supabase.from("tester_profiles").update({ status: "approved" }).eq("email", normalized);
       await supabase.functions
         .invoke("send-beta-email", {
           body: {
@@ -152,9 +182,10 @@ export function TesterManager() {
     }
   };
 
-  const removeTester = async (id: string) => {
+  const removeTester = async (tester: Tester) => {
     setBusy(true);
-    const { error } = await supabase.from("site_testers").delete().eq("id", id);
+    const { error } = await supabase.from("site_testers").delete().eq("id", tester.id);
+    await supabase.from("tester_profiles").update({ status: "rejected" }).eq("email", tester.email);
     setBusy(false);
     if (error) setNotice(error.message);
     else {
@@ -188,14 +219,18 @@ export function TesterManager() {
         </form>
       </div>
       {notice && <p className="formNotice">{notice}</p>}
-      {pending.length > 0 && (
-        <div className="testerList" style={{ marginBottom: 20 }}>
-          <h3>Candidatures en attente ({pending.length})</h3>
-          {pending.map((applicant) => (
+
+      {pendingPlay.length > 0 && (
+        <div className="testerList" style={{ marginBottom: 24 }}>
+          <h3>
+            {tm.pendingPlayTitle} ({pendingPlay.length})
+          </h3>
+          {pendingPlay.map((applicant) => (
             <article key={applicant.id}>
               <div>
                 <strong>{applicant.display_name || applicant.email}</strong>
                 <small>{applicant.email}</small>
+                <span className="testerConnection linked">{tm.bugAccessActive}</span>
                 {applicant.experience && <small>Expérience : {applicant.experience}</small>}
                 {applicant.motivation && <small>Note : {applicant.motivation}</small>}
               </div>
@@ -203,41 +238,65 @@ export function TesterManager() {
                 <button
                   type="button"
                   className="button fire"
-                  onClick={() => approveApplicant(applicant)}
+                  onClick={() => sendPlayStoreInvite(applicant.email, applicant.display_name, applicant.id)}
                   disabled={busy}
                 >
-                  Valider &amp; envoyer e-mail
+                  {tm.sendPlayStoreBtn}
                 </button>
               </div>
             </article>
           ))}
         </div>
       )}
+
       <div className="testerList">
         {testers.length === 0 ? (
           <p>{tm.emptyList}</p>
         ) : (
-          testers.map((tester) => (
-            <article key={tester.id}>
-              <div>
-                <strong>{tester.display_name || tester.email}</strong>
-                {tester.display_name && <small>{tester.email}</small>}
-                <span className={`testerConnection ${tester.user_id ? "linked" : "waiting"}`}>
-                  {tester.user_id ? tm.linked : tm.waiting}
-                </span>
-              </div>
-              <div>
-                <small>
-                  {tester.last_login_at
-                    ? `${tm.lastLogin} ${new Date(tester.last_login_at).toLocaleDateString(dateLocale)}`
-                    : tm.neverLoggedIn}
-                </small>
-                <button type="button" onClick={() => removeTester(tester.id)} disabled={busy}>
-                  {tm.remove}
-                </button>
-              </div>
-            </article>
-          ))
+          testers.map((tester) => {
+            const cleanEmail = tester.email.trim().toLowerCase();
+            const prof = profilesByEmail[cleanEmail];
+            const isPlaySent =
+              prof?.status === "approved" || tester.added_by === ADMIN_EMAIL;
+
+            return (
+              <article key={tester.id}>
+                <div>
+                  <strong>{tester.display_name || tester.email}</strong>
+                  {tester.display_name && <small>{tester.email}</small>}
+                  <span className="testerConnection linked">{tm.bugAccessActive}</span>
+                  <span className={`testerConnection ${isPlaySent ? "linked" : "waiting"}`}>
+                    {isPlaySent ? tm.playStoreSent : tm.playStorePending}
+                  </span>
+                  {prof?.experience && <small>Expérience : {prof.experience}</small>}
+                  {prof?.motivation && <small>Note : {prof.motivation}</small>}
+                </div>
+                <div style={{ display: "grid", gap: 8, justifyItems: "end" }}>
+                  <small>
+                    {tester.last_login_at
+                      ? `${tm.lastLogin} ${new Date(tester.last_login_at).toLocaleDateString(dateLocale)}`
+                      : tm.neverLoggedIn}
+                  </small>
+                  {!isPlaySent && (
+                    <button
+                      type="button"
+                      className="button fire"
+                      style={{ padding: "8px 12px", fontSize: 10 }}
+                      onClick={() =>
+                        sendPlayStoreInvite(tester.email, tester.display_name, tester.user_id || prof?.id)
+                      }
+                      disabled={busy}
+                    >
+                      {tm.sendPlayStoreBtn}
+                    </button>
+                  )}
+                  <button type="button" onClick={() => removeTester(tester)} disabled={busy}>
+                    {tm.remove}
+                  </button>
+                </div>
+              </article>
+            );
+          })
         )}
       </div>
     </div>

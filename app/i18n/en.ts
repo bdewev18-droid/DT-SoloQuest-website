@@ -560,10 +560,11 @@ export const en = {
     savingButton: "Submitting…",
     dbNotInitialized: "The tester database still needs to be initialized by the administrator.",
     applicationSaved:
-      "Request saved! A confirmation email has been sent to you. You will receive a second email with the Play Store link once approved.",
+      "Registration saved! Your access to the website Tester Space (bug reporting) is active right now. A confirmation email has been sent, and you will receive a second email with the Google Play Store link once approved.",
+    openTesterSpaceCta: "Open Tester Space (report a bug) →",
     nextTitle: "What happens next?",
     nextCopy:
-      "Your application is marked as pending. Once approved, Android, Play and Tester Space will automatically appear in the navigation.",
+      "Your Tester Space access is active immediately so you can submit bug reports and feedback on the website. Once your Gmail is added to Google Play Console, you will receive an email with the closed beta Play Store download link.",
   },
 
   testerSpace: {
@@ -736,19 +737,24 @@ export const en = {
 
   testerManager: {
     badge: "Access allowlist",
-    title: "Approved beta testers",
-    copy: "Only Google accounts listed here can pass the pre-home and access the tester website.",
+    title: "Beta testers (Site & Play Store)",
+    copy: "Accounts registered via /inscription automatically get Tester Space access (bug reports). Use the Play Store button once you have added their Gmail in Google Play Console.",
     emailLabel: "Tester Gmail address",
     addTester: "Add tester",
     invalidGmail: "Enter a valid Gmail address.",
-    addedNotice: "Tester added to the approved list.",
+    addedNotice: "Tester added and Play Store invitation email sent.",
     removedNotice: "Tester removed from the approved list.",
-    emptyList: "No approved testers yet.",
+    emptyList: "No registered testers yet.",
     linked: "Google account linked",
     waiting: "Awaiting first login",
     lastLogin: "Last login",
     neverLoggedIn: "Never logged in",
     remove: "Remove",
+    pendingPlayTitle: "Pending Google Play Store invitations",
+    bugAccessActive: "Website bug access active",
+    playStoreSent: "Play Store invite sent ✓",
+    playStorePending: "Play Store pending",
+    sendPlayStoreBtn: "Send Play Store invite",
   },
 
   adminBacklog: {

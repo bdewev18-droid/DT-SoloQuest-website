@@ -13,9 +13,9 @@ const CONTACT_EMAIL = "bdewev18@gmail.com";
 
 export default function PlayPage() {
   const { t } = useLanguage();
-  const { isAdmin, isTester, profile, loading } = useAuth();
+  const { isAdmin, playStoreApproved, loading } = useAuth();
   const pl = t.play;
-  const hasAccess = isAdmin || isTester || profile?.status === "approved";
+  const hasAccess = isAdmin || playStoreApproved;
 
   return (
     <main className="subPage">

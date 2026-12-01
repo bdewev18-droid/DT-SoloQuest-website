@@ -8,7 +8,7 @@ import { supabase } from "../lib/supabase";
 import { useLanguage } from "../components/LanguageProvider";
 
 export default function Page() {
-  const { session, profile, isAdmin } = useAuth();
+  const { session, profile, isTester, isAdmin } = useAuth();
   const { t } = useLanguage();
   const lg = t.login;
   const [busy, setBusy] = useState(false);
@@ -30,7 +30,7 @@ export default function Page() {
   };
 
   if (session) {
-    const approved = isAdmin || profile?.status === "approved";
+    const approved = isAdmin || isTester || profile?.status === "approved";
     return (
       <main className="subPage">
         <SiteHeader />

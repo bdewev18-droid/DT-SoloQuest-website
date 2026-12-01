@@ -41,6 +41,10 @@ export default function Page() {
   const [featureBusy, setFeatureBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(true);
+  const [testerCounts, setTesterCounts] = useState<{ total: number; pendingPlay: number }>({
+    total: 0,
+    pendingPlay: 0,
+  });
   const frame = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
@@ -54,12 +58,18 @@ export default function Page() {
     Promise.all([
       supabase.from("site_content").select("draft,published").eq("page_path", "/__home_image").maybeSingle(),
       supabase.from("site_content").select("draft,published").eq("page_path", "/__site_features").maybeSingle(),
-    ]).then(([hero, siteFeatures]) => {
+      supabase.from("site_testers").select("id", { count: "exact", head: true }),
+      supabase.from("tester_profiles").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    ]).then(([hero, siteFeatures, testersRes, pendingRes]) => {
       setSettings({ ...defaultHeroSettings, ...(hero.data?.draft || hero.data?.published || {}) } as HeroSettings);
       setFeatures({
         ...defaultSiteFeatureSettings,
         ...(siteFeatures.data?.published || siteFeatures.data?.draft || {}),
       } as SiteFeatureSettings);
+      setTesterCounts({
+        total: testersRes.count ?? 0,
+        pendingPlay: pendingRes.count ?? 0,
+      });
     });
   }, []);
 
@@ -234,6 +244,9 @@ export default function Page() {
             </button>
             <button className={tab === "testers" ? "active" : ""} onClick={() => setTab("testers")}>
               {ad.tabTesters}
+              {testerCounts.total > 0 || testerCounts.pendingPlay > 0
+                ? ` (${testerCounts.total}${testerCounts.pendingPlay > 0 ? ` · ${testerCounts.pendingPlay} Play Store` : ""})`
+                : ""}
             </button>
             <button className={tab === "backlog" ? "active" : ""} onClick={() => setTab("backlog")}>
               {ad.tabBacklog}
@@ -310,7 +323,9 @@ export default function Page() {
               </div>
             </div>
           ) : tab === "testers" ? (
-            <TesterManager />
+            <TesterManager
+              onCountsChange={(total, pendingPlay) => setTesterCounts({ total, pendingPlay })}
+            />
           ) : (
             <AdminBacklog />
           )}

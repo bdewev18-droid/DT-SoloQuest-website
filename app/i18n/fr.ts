@@ -562,10 +562,11 @@ export const fr: Translations = {
     savingButton: "Inscription en cours…",
     dbNotInitialized: "La base des testeurs doit encore être initialisée par l'administrateur.",
     applicationSaved:
-      "Demande enregistrée ! Un e-mail de confirmation vient de vous être envoyé. Vous recevrez un second e-mail avec le lien Play Store dès validation.",
+      "Inscription enregistrée ! Votre accès à l'Espace Testeur du site (remontée de bugs) est actif dès maintenant. Un e-mail de confirmation vient de vous être envoyé, et vous recevrez un second e-mail avec le lien Google Play Store dès validation.",
+    openTesterSpaceCta: "Ouvrir l'Espace Testeur (remonter un bug) →",
     nextTitle: "Et ensuite ?",
     nextCopy:
-      "Votre candidature est enregistrée en attente. Une fois approuvée, Android, Jouer et Espace Testeur apparaîtront automatiquement dans la navigation.",
+      "Votre accès à l'Espace Testeur est immédiatement actif dans la navigation pour remonter des bugs et suivre le backlog. Dès que votre Gmail est ajouté sur la Google Play Console, vous recevrez un e-mail avec le lien du Play Store.",
   },
 
   testerSpace: {
@@ -738,19 +739,24 @@ export const fr: Translations = {
 
   testerManager: {
     badge: "Liste d'accès autorisés",
-    title: "Bêta-testeurs approuvés",
-    copy: "Seuls les comptes Google listés ici peuvent passer l'écran d'entrée et accéder au site des testeurs.",
+    title: "Bêta-testeurs (Site & Play Store)",
+    copy: "Les comptes inscrits via /inscription ont immédiatement accès à l'Espace Testeur (remontée de bugs). Cliquez sur « Envoyer invitation Play Store » une fois leur Gmail ajouté dans la Google Play Console.",
     emailLabel: "Adresse Gmail du testeur",
     addTester: "Ajouter le testeur",
     invalidGmail: "Saisissez une adresse Gmail valide.",
-    addedNotice: "Testeur ajouté à la liste approuvée.",
+    addedNotice: "Testeur ajouté et e-mail d'invitation Play Store envoyé.",
     removedNotice: "Testeur retiré de la liste approuvée.",
-    emptyList: "Aucun testeur approuvé pour le moment.",
+    emptyList: "Aucun testeur inscrit pour le moment.",
     linked: "Compte Google lié",
     waiting: "En attente de première connexion",
     lastLogin: "Dernière connexion",
     neverLoggedIn: "Jamais connecté",
     remove: "Retirer",
+    pendingPlayTitle: "Invitations Google Play Store en attente",
+    bugAccessActive: "Accès Bugs Site actif",
+    playStoreSent: "Invitation Play Store envoyée ✓",
+    playStorePending: "Play Store en attente",
+    sendPlayStoreBtn: "Envoyer invitation Play Store",
   },
 
   adminBacklog: {

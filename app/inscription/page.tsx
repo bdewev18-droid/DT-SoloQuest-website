@@ -1,5 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
+import { HardLink as Link } from "../components/HardLink";
 import { SiteHeader } from "../components/SiteHeader";
 import { useAuth } from "../components/AuthProvider";
 import { withBase } from "../components/base-path";
@@ -7,7 +8,7 @@ import { supabase } from "../lib/supabase";
 import { useLanguage } from "../components/LanguageProvider";
 
 export default function Page() {
-  const { session, profile, refreshProfile } = useAuth();
+  const { session, profile, isTester, isAdmin, refreshProfile } = useAuth();
   const { t } = useLanguage();
   const rg = t.register;
   const [message, setMessage] = useState("");
@@ -31,20 +32,31 @@ export default function Page() {
     const motivation = String(f.get("motivation") || "").trim();
     const normalizedEmail = (session.user.email || "").trim().toLowerCase();
 
-    const [{ error: p }, { error: a }] = await Promise.all([
-      supabase
-        .from("tester_profiles")
-        .upsert(
-          { id: session.user.id, email: normalizedEmail, display_name, status: "pending" },
-          { onConflict: "id" }
-        ),
-      supabase
-        .from("tester_applications")
-        .upsert(
-          { user_id: session.user.id, experience, motivation },
-          { onConflict: "user_id" }
-        ),
-    ]);
+    const { data: rpcOk, error: rpcErr } = await supabase.rpc("register_beta_tester", {
+      p_display_name: display_name,
+      p_experience: experience,
+      p_motivation: motivation,
+    });
+
+    let dbOk = Boolean(rpcOk && !rpcErr);
+
+    if (!dbOk) {
+      const [{ error: p }, { error: a }] = await Promise.all([
+        supabase
+          .from("tester_profiles")
+          .upsert(
+            { id: session.user.id, email: normalizedEmail, display_name, status: "pending" },
+            { onConflict: "id" }
+          ),
+        supabase
+          .from("tester_applications")
+          .upsert(
+            { user_id: session.user.id, experience, motivation },
+            { onConflict: "user_id" }
+          ),
+      ]);
+      dbOk = !p && !a;
+    }
 
     const emailRes = await supabase.functions
       .invoke("send-beta-email", {
@@ -60,10 +72,9 @@ export default function Page() {
 
     const emailSent = Boolean(!emailRes.error && emailRes.data?.ok !== false);
 
-    if (!p && !a) {
-      await refreshProfile();
-      setMessage(rg.applicationSaved);
-    } else if (emailSent) {
+    await refreshProfile();
+
+    if (dbOk || emailSent) {
       setMessage(rg.applicationSaved);
     } else {
       setMessage(rg.dbNotInitialized);
@@ -94,7 +105,7 @@ export default function Page() {
         ) : (
           <form className="panel form" onSubmit={submit}>
             <span className="statusBadge">
-              {profile?.status === "approved" ? rg.approvedBadge : rg.applicationBadge}
+              {profile?.status === "approved" || isTester ? rg.approvedBadge : rg.applicationBadge}
             </span>
             <label>
               {rg.nicknameLabel}
@@ -127,6 +138,11 @@ export default function Page() {
               {busy ? rg.savingButton : rg.saveButton}
             </button>
             {message && <p className="formNotice">{message}</p>}
+            {(isTester || isAdmin) && (
+              <Link className="button light" href="/espace-testeur">
+                {rg.openTesterSpaceCta}
+              </Link>
+            )}
           </form>
         )}
         <aside className="panel">
