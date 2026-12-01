@@ -79,13 +79,24 @@ function wrapEmailLayout(title: string, badge: string, bodyHtml: string): string
 </html>`;
 }
 
-async function sendGmailEmail(
-  appPassword: string,
-  to: string,
-  subject: string,
-  html: string,
-) {
-  const transporter = nodemailer.createTransport({
+function htmlToPlainText(html: string): string {
+  return html
+    .replace(/<style[\s\S]*?<\/style>/gi, "")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function createGmailTransporter(appPassword: string) {
+  return nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
     secure: true,
@@ -94,12 +105,23 @@ async function sendGmailEmail(
       pass: appPassword.replace(/\s+/g, ""),
     },
   });
+}
+
+async function sendGmailEmail(
+  appPassword: string,
+  to: string,
+  subject: string,
+  html: string,
+  existingTransporter?: ReturnType<typeof createGmailTransporter>,
+) {
+  const transporter = existingTransporter ?? createGmailTransporter(appPassword);
 
   await transporter.sendMail({
     from: `Dice Throne Solo Quest <${ADMIN_EMAIL}>`,
     to,
     replyTo: ADMIN_EMAIL,
     subject,
+    text: htmlToPlainText(html),
     html,
   });
 }
@@ -193,20 +215,23 @@ Deno.serve(async (req) => {
         `,
       );
 
-      await Promise.all([
-        sendGmailEmail(
-          gmailAppPassword,
-          ADMIN_EMAIL,
-          `[Solo Quest] Nouvelle inscription bêta : ${displayName} (${targetEmail})`,
-          adminHtml,
-        ),
-        sendGmailEmail(
-          gmailAppPassword,
-          targetEmail,
-          "Dice Throne Solo Quest — Demande de bêta bien reçue !",
-          userHtml,
-        ),
-      ]);
+      const transporter = createGmailTransporter(gmailAppPassword);
+
+      await sendGmailEmail(
+        gmailAppPassword,
+        targetEmail,
+        "Dice Throne Solo Quest — Demande de bêta bien reçue !",
+        userHtml,
+        transporter,
+      );
+
+      await sendGmailEmail(
+        gmailAppPassword,
+        ADMIN_EMAIL,
+        `[Solo Quest] Nouvelle inscription bêta : ${displayName} (${targetEmail})`,
+        adminHtml,
+        transporter,
+      );
 
       return new Response(
         JSON.stringify({ ok: true }),

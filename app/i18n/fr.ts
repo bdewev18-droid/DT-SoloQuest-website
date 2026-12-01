@@ -553,6 +553,7 @@ export const fr: Translations = {
     applicationBadge: "Candidature",
     nicknameLabel: "Pseudo",
     emailLabel: "E-mail",
+    switchAccountBtn: "Changer de compte Google",
     experienceLabel: "Votre expérience Dice Throne",
     experiencePlaceholder: "Choisir",
     experienceOptions: ["Nouveau sur le jeu", "Quelques parties", "Joueur régulier"],

@@ -17,8 +17,16 @@ export default function Page() {
   const login = async () => {
     await supabase.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: `${location.origin}${withBase("/inscription")}` },
+      options: {
+        redirectTo: `${location.origin}${withBase("/inscription")}`,
+        queryParams: { prompt: "select_account" },
+      },
     });
+  };
+
+  const switchAccount = async () => {
+    await supabase.auth.signOut();
+    await login();
   };
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
@@ -118,6 +126,22 @@ export default function Page() {
             <label>
               {rg.emailLabel}
               <input value={session.user.email || ""} readOnly />
+              <button
+                type="button"
+                onClick={switchAccount}
+                style={{
+                  justifySelf: "start",
+                  background: "transparent",
+                  border: 0,
+                  padding: "4px 0 0",
+                  color: "#ffb06d",
+                  textDecoration: "underline",
+                  fontSize: 11,
+                  cursor: "pointer",
+                }}
+              >
+                {rg.switchAccountBtn}
+              </button>
             </label>
             <label>
               {rg.experienceLabel}

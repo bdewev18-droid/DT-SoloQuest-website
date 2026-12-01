@@ -551,6 +551,7 @@ export const en = {
     applicationBadge: "Application",
     nicknameLabel: "Nickname",
     emailLabel: "Email",
+    switchAccountBtn: "Switch Google account",
     experienceLabel: "Your Dice Throne experience",
     experiencePlaceholder: "Choose",
     experienceOptions: ["New to the game", "A few games", "Regular player"],
