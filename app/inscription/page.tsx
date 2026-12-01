@@ -26,19 +26,32 @@ export default function Page() {
     setBusy(true);
     setMessage("");
     const f = new FormData(e.currentTarget);
-    const display_name = String(f.get("display_name") || "");
+    const display_name = String(f.get("display_name") || "").trim();
+    const experience = String(f.get("experience") || "");
+    const motivation = String(f.get("motivation") || "").trim();
     const { error: p } = await supabase
       .from("tester_profiles")
       .upsert({ id: session.user.id, email: session.user.email, display_name, status: "pending" });
     const { error: a } = await supabase
       .from("tester_applications")
       .upsert(
-        { user_id: session.user.id, experience: f.get("experience"), motivation: f.get("motivation") },
+        { user_id: session.user.id, experience, motivation },
         { onConflict: "user_id" }
       );
     if (p || a) {
       setMessage(rg.dbNotInitialized);
     } else {
+      await supabase.functions
+        .invoke("send-beta-email", {
+          body: {
+            action: "application_received",
+            email: session.user.email,
+            displayName: display_name,
+            experience,
+            motivation,
+          },
+        })
+        .catch(() => {});
       await refreshProfile();
       setMessage(rg.applicationSaved);
     }
@@ -95,7 +108,7 @@ export default function Page() {
             </label>
             <label>
               {rg.motivationLabel}
-              <textarea name="motivation" required placeholder={rg.motivationPlaceholder} />
+              <textarea name="motivation" placeholder={rg.motivationPlaceholder} />
             </label>
             <button className="button fire" disabled={busy}>
               {busy ? rg.savingButton : rg.saveButton}

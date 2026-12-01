@@ -475,50 +475,32 @@ export const fr: Translations = {
   },
 
   play: {
-    eyebrow: "Application Compagnon · Web & Android",
+    eyebrow: "Bêta Fermée Android · Google Play Store",
     title: "Jouer à Solo Quest",
-    lead: "Lancez l'édition en ligne optimisée mobile dans votre navigateur (compatible Apple iOS, Android et ordinateur) ou téléchargez l'APK Android natif directement depuis GitHub.",
-    onlineBadge: "Web & Apple iOS Ready",
-    onlineTitle: "1. Jouer en ligne",
-    onlineDesc:
-      "Lancez Solo Quest instantanément dans votre navigateur — sans aucun téléchargement. Pensée mobile-first, cette version fonctionne sur Apple iPhone & iPad (Safari), smartphones Android et ordinateurs.",
-    onlineCta: "Lancer la version en ligne ↗",
-    onlineNotePrefix: "Ouvre dans un nouvel onglet",
-    onlineFeatures: [
-      {
-        title: "Compatible Apple / iOS :",
-        desc: "Option recommandée pour les utilisateurs d'iPhone et d'iPad.",
-      },
-      {
-        title: "Zéro installation :",
-        desc: "S'ouvre directement dans un onglet dédié avec votre progression sauvegardée.",
-      },
-      {
-        title: "Astuce écran d'accueil iOS :",
-        desc: "Dans Safari, touchez Partager → « Sur l'écran d'accueil » pour lancer Solo Quest comme une app plein écran.",
-      },
+    lead: "Solo Quest est actuellement en phase de bêta fermée sur Google Play Store, limitée aux testeurs inscrits et validés.",
+    closedBetaBadge: "Bêta Fermée · Accès limité",
+    closedBetaTitle: "Comment accéder au jeu sur Google Play",
+    closedBetaDesc:
+      "Le téléchargement se fait exclusivement via le Google Play Store officiel. Pour débloquer l'accès au lien, inscrivez votre adresse Gmail ci-dessous afin que je puisse l'ajouter à la liste des bêta-testeurs.",
+    closedBetaSteps: [
+      "Inscrivez-vous avec votre compte Google sur la page « Rejoindre les bêta-testeurs ».",
+      "Vous recevez un e-mail de confirmation, puis un second e-mail dès que votre adresse Gmail est ajoutée sur Google Play.",
+      "Téléchargez ensuite directement Solo Quest depuis le Google Play Store (mises à jour automatiques incluses).",
     ],
-    androidBadge: "Android Natif · Mise à jour auto",
-    androidTitle: "2. Télécharger l'APK Android",
-    androidDesc:
-      "Installez l'application Android autonome directement depuis notre Release GitHub officielle. Profitez de performances natives et d'un affichage plein écran à côté de votre plateau.",
-    androidDownloadCta: "Télécharger le dernier APK ↓",
-    androidReleaseCta: "Voir la Release GitHub ↗",
-    autoUpdateTitle: "🔄 Mise à jour automatique au démarrage",
-    autoUpdateCopy:
-      "Vous n'avez besoin d'installer l'APK qu'une seule fois. Dès qu'une nouvelle version sort, l'application vérifie et se met à jour automatiquement au lancement — inutile de refaire ces étapes.",
-    apkGuideSummary: "Comment autoriser l'installation d'APK (Sources inconnues) sur Android",
-    apkGuideSteps: [
-      "Appuyez sur Télécharger le dernier APK ci-dessus pour enregistrer app-release.apk depuis GitHub Releases.",
-      "Ouvrez le fichier téléchargé depuis votre barre de notifications ou l'app Fichiers / Téléchargements.",
-      "Si Android demande l'autorisation, touchez Paramètres et activez « Autoriser depuis cette source » (ou Paramètres → Applications → Accès spécial → Installation d'applis inconnues).",
-      "Confirmez Installer et lancez Solo Quest !",
-    ],
-    communityEyebrow: "Rejoindre la communauté",
-    communityTitle: "Envie de rejoindre le groupe officiel des bêta-testeurs ?",
+    unlockedBadge: "Accès Bêta Approuvé",
+    unlockedTitle: "Télécharger sur Google Play Store",
+    unlockedDesc:
+      "Votre compte est validé pour la bêta fermée ! Vous pouvez télécharger et mettre à jour Dice Throne Solo Quest directement depuis Google Play.",
+    playStoreCta: "Télécharger sur Google Play Store ↗",
+    testingOptInCta: "Accepter l'invitation Bêta Play Store ↗",
+    lockedLinkHint:
+      "Le lien Google Play Store sera débloqué ici (et envoyé par e-mail) dès votre inscription et validation.",
+    contactHelp: "Un souci d'accès ou d'installation ? Contactez-moi :",
+    communityEyebrow: "Bêta Fermée",
+    communityTitle: "Prêt à rejoindre les bêta-testeurs ?",
     communityCopy:
-      "Débloquez l'accès à l'Espace Testeur, envoyez vos retours d'équilibrage, votez pour les signalements et participez à la création des prochains boss et héros Solo Quest.",
-    communityCta: "Devenir Bêta-Testeur →",
+      "Inscrivez votre e-mail Google pour obtenir l'accès Play Store, envoyer vos retours d'équilibrage et suivre l'évolution des prochains boss et héros.",
+    communityCta: "Rejoindre les bêta-testeurs →",
   },
 
   install: {
@@ -574,12 +556,13 @@ export const fr: Translations = {
     experienceLabel: "Votre expérience Dice Throne",
     experiencePlaceholder: "Choisir",
     experienceOptions: ["Nouveau sur le jeu", "Quelques parties", "Joueur régulier"],
-    motivationLabel: "Pourquoi souhaitez-vous tester ?",
-    motivationPlaceholder: "Parlez-nous de votre façon de jouer…",
-    saveButton: "Enregistrer ma candidature",
-    savingButton: "Enregistrement…",
+    motivationLabel: "Pourquoi souhaitez-vous tester ? (Facultatif)",
+    motivationPlaceholder: "Facultatif — parlez-nous de votre façon de jouer…",
+    saveButton: "Rejoindre les bêta-testeurs",
+    savingButton: "Inscription en cours…",
     dbNotInitialized: "La base des testeurs doit encore être initialisée par l'administrateur.",
-    applicationSaved: "Candidature enregistrée. Vous pourrez la retrouver avec votre compte Google.",
+    applicationSaved:
+      "Demande enregistrée ! Un e-mail de confirmation vient de vous être envoyé. Vous recevrez un second e-mail avec le lien Play Store dès validation.",
     nextTitle: "Et ensuite ?",
     nextCopy:
       "Votre candidature est enregistrée en attente. Une fois approuvée, Android, Jouer et Espace Testeur apparaîtront automatiquement dans la navigation.",

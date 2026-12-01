@@ -13,28 +13,100 @@ type Tester = {
   last_login_at: string | null;
 };
 
+type PendingApplicant = {
+  id: string;
+  email: string;
+  display_name: string | null;
+  status: string;
+  created_at?: string | null;
+  experience?: string | null;
+  motivation?: string | null;
+};
+
 export function TesterManager() {
   const { t, locale } = useLanguage();
   const tm = t.testerManager;
   const dateLocale = locale === "fr" ? "fr-FR" : "en-GB";
 
   const [testers, setTesters] = useState<Tester[]>([]);
+  const [pending, setPending] = useState<PendingApplicant[]>([]);
   const [email, setEmail] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
 
   const load = async () => {
-    const { data, error } = await supabase
-      .from("site_testers")
-      .select("id,email,display_name,user_id,status,added_at,last_login_at")
-      .order("added_at", { ascending: false });
+    const [{ data, error }, { data: profilesData }, { data: appsData }] =
+      await Promise.all([
+        supabase
+          .from("site_testers")
+          .select("id,email,display_name,user_id,status,added_at,last_login_at")
+          .order("added_at", { ascending: false }),
+        supabase
+          .from("tester_profiles")
+          .select("id,email,display_name,status,created_at")
+          .eq("status", "pending")
+          .order("created_at", { ascending: false }),
+        supabase
+          .from("tester_applications")
+          .select("user_id,experience,motivation"),
+      ]);
     if (error) setNotice(error.message);
     else setTesters((data || []) as Tester[]);
+
+    const appByUser = new Map<string, { experience?: string | null; motivation?: string | null }>();
+    for (const app of (appsData || []) as Array<{ user_id: string; experience?: string | null; motivation?: string | null }>) {
+      appByUser.set(app.user_id, app);
+    }
+    const mergedPending = ((profilesData || []) as PendingApplicant[]).map((p) => ({
+      ...p,
+      experience: appByUser.get(p.id)?.experience ?? null,
+      motivation: appByUser.get(p.id)?.motivation ?? null,
+    }));
+    setPending(mergedPending);
   };
 
   useEffect(() => {
     void load();
   }, []);
+
+  const approveApplicant = async (applicant: PendingApplicant) => {
+    setBusy(true);
+    setNotice("");
+    const normalized = applicant.email.trim().toLowerCase();
+    const { error: e1 } = await supabase
+      .from("site_testers")
+      .upsert(
+        {
+          email: normalized,
+          display_name: applicant.display_name,
+          user_id: applicant.id,
+          status: "active",
+          added_by: "bdewev18@gmail.com",
+        },
+        { onConflict: "email" }
+      );
+    const { error: e2 } = await supabase
+      .from("tester_profiles")
+      .update({ status: "approved" })
+      .eq("id", applicant.id);
+    if (e1 || e2) {
+      setNotice((e1 || e2)!.message);
+      setBusy(false);
+      return;
+    }
+    await supabase.functions
+      .invoke("send-beta-email", {
+        body: {
+          action: "application_approved",
+          email: normalized,
+          displayName: applicant.display_name || normalized,
+        },
+      })
+      .catch(() => {});
+    setBusy(false);
+    setNotice(`${normalized} validé et e-mail envoyé.`);
+    await load();
+  };
 
   const addTester = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -48,6 +120,21 @@ export function TesterManager() {
     const { error } = await supabase
       .from("site_testers")
       .upsert({ email: normalized, status: "active", added_by: "bdewev18@gmail.com" }, { onConflict: "email" });
+    if (!error) {
+      await supabase
+        .from("tester_profiles")
+        .update({ status: "approved" })
+        .eq("email", normalized);
+      await supabase.functions
+        .invoke("send-beta-email", {
+          body: {
+            action: "application_approved",
+            email: normalized,
+            displayName: normalized,
+          },
+        })
+        .catch(() => {});
+    }
     setBusy(false);
     if (error) setNotice(error.message);
     else {
@@ -93,6 +180,31 @@ export function TesterManager() {
         </form>
       </div>
       {notice && <p className="formNotice">{notice}</p>}
+      {pending.length > 0 && (
+        <div className="testerList" style={{ marginBottom: 20 }}>
+          <h3>Candidatures en attente ({pending.length})</h3>
+          {pending.map((applicant) => (
+            <article key={applicant.id}>
+              <div>
+                <strong>{applicant.display_name || applicant.email}</strong>
+                <small>{applicant.email}</small>
+                {applicant.experience && <small>Expérience : {applicant.experience}</small>}
+                {applicant.motivation && <small>Note : {applicant.motivation}</small>}
+              </div>
+              <div>
+                <button
+                  type="button"
+                  className="button fire"
+                  onClick={() => approveApplicant(applicant)}
+                  disabled={busy}
+                >
+                  Valider &amp; envoyer e-mail
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
       <div className="testerList">
         {testers.length === 0 ? (
           <p>{tm.emptyList}</p>

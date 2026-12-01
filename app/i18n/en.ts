@@ -473,50 +473,32 @@ export const en = {
   },
 
   play: {
-    eyebrow: "Companion App · Web & Android",
+    eyebrow: "Android Closed Beta · Google Play Store",
     title: "Play Solo Quest",
-    lead: "Launch the mobile-friendly online edition in your browser (compatible with Apple iOS, Android, and desktop) or download the native Android APK release directly from GitHub.",
-    onlineBadge: "Web & Apple iOS Ready",
-    onlineTitle: "1. Play Online",
-    onlineDesc:
-      "Run Solo Quest instantly inside your browser—no downloads needed. Designed with a mobile-first layout, it works smoothly on Apple iPhone & iPad (Safari), Android phones, and desktop screens.",
-    onlineCta: "Launch Online Version ↗",
-    onlineNotePrefix: "Opens in a new tab",
-    onlineFeatures: [
-      {
-        title: "Apple / iOS Compatible:",
-        desc: "Recommended option for iPhone and iPad users.",
-      },
-      {
-        title: "Zero Setup:",
-        desc: "Opens directly in a dedicated browser tab with your saved progress.",
-      },
-      {
-        title: "iOS Home Screen Tip:",
-        desc: 'In Safari, tap Share → "Add to Home Screen" to launch Solo Quest like a native full-screen app.',
-      },
+    lead: "Solo Quest is currently in a closed beta phase on Google Play Store, limited to registered and approved testers.",
+    closedBetaBadge: "Closed Beta · Limited Access",
+    closedBetaTitle: "How to access the game on Google Play",
+    closedBetaDesc:
+      "Downloads are handled exclusively via the official Google Play Store. To unlock access to the store link, register your Gmail address first so I can add you to the closed beta tester list.",
+    closedBetaSteps: [
+      "Sign up with your Google account on the « Join Beta Testers » page.",
+      "You will receive a confirmation email, then a second email as soon as your Gmail is added on Google Play.",
+      "Download Solo Quest directly from Google Play Store (automatic updates included).",
     ],
-    androidBadge: "Android Native · Auto-Updating",
-    androidTitle: "2. Download Android APK",
-    androidDesc:
-      "Install the standalone Android application directly from our official GitHub Release. Enjoy native performance and seamless full-screen play beside your physical board.",
-    androidDownloadCta: "Download Latest APK ↓",
-    androidReleaseCta: "View GitHub Release ↗",
-    autoUpdateTitle: "🔄 Self-Updating on Startup",
-    autoUpdateCopy:
-      "You only need to install the APK once. Whenever a new version is released, the app automatically checks and updates itself directly on startup—no need to repeat these steps again.",
-    apkGuideSummary: "How to enable APK installation (Unknown Sources) on Android",
-    apkGuideSteps: [
-      "Tap Download Latest APK above to save app-release.apk from GitHub Releases.",
-      "Open the downloaded file from your notification bar or your device's Files / Downloads app.",
-      'If prompted for permission, tap Settings and toggle "Allow from this source" ON (or open Settings → Apps → Special app access → Install unknown apps and authorize your browser).',
-      "Confirm Install and launch Solo Quest!",
-    ],
-    communityEyebrow: "Join the Community",
-    communityTitle: "Want to join the official beta tester group?",
+    unlockedBadge: "Beta Access Approved",
+    unlockedTitle: "Download on Google Play Store",
+    unlockedDesc:
+      "Your account is approved for the closed beta! You can download and update Dice Throne Solo Quest directly from Google Play.",
+    playStoreCta: "Download on Google Play Store ↗",
+    testingOptInCta: "Join Play Store Beta Program ↗",
+    lockedLinkHint:
+      "The Google Play Store link will unlock here (and be sent to you by email) once you register and get approved.",
+    contactHelp: "Need help with access or installation? Contact:",
+    communityEyebrow: "Closed Beta",
+    communityTitle: "Ready to join the beta testers?",
     communityCopy:
-      "Unlock access to the Tester Space, submit balance feedback, vote on reported issues, and help shape upcoming Solo Quest bosses and heroes.",
-    communityCta: "Become a Beta Tester →",
+      "Register your Google email to unlock Play Store access, submit balance feedback, and help shape upcoming Solo Quest bosses and heroes.",
+    communityCta: "Join Beta Testers →",
   },
 
   install: {
@@ -572,12 +554,13 @@ export const en = {
     experienceLabel: "Your Dice Throne experience",
     experiencePlaceholder: "Choose",
     experienceOptions: ["New to the game", "A few games", "Regular player"],
-    motivationLabel: "Why would you like to test?",
-    motivationPlaceholder: "Tell us about the way you play…",
-    saveButton: "Save my application",
-    savingButton: "Saving…",
+    motivationLabel: "Why would you like to test? (Optional)",
+    motivationPlaceholder: "Optional — tell us about the way you play…",
+    saveButton: "Join the beta testers",
+    savingButton: "Submitting…",
     dbNotInitialized: "The tester database still needs to be initialized by the administrator.",
-    applicationSaved: "Application saved. You can return to it with your Google account.",
+    applicationSaved:
+      "Request saved! A confirmation email has been sent to you. You will receive a second email with the Play Store link once approved.",
     nextTitle: "What happens next?",
     nextCopy:
       "Your application is marked as pending. Once approved, Android, Play and Tester Space will automatically appear in the navigation.",
