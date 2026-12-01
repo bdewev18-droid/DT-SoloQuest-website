@@ -159,7 +159,7 @@ Deno.serve(async (req) => {
           ${experience ? `<p style="margin:0 0 6px;color:#cbd5e1;"><strong>Expérience :</strong> ${escapeHtml(experience)}</p>` : ""}
           ${motivation ? `<p style="margin:0;color:#cbd5e1;"><strong>Note :</strong> ${escapeHtml(motivation)}</p>` : ""}
         </div>
-        <a href="${SITE_URL}/admin" style="display:inline-block;padding:12px 20px;background:#ffe22d;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;">
+        <a href="${SITE_URL}/admin?tab=testers" style="display:inline-block;padding:12px 20px;background:#ffe22d;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;">
           Valider dans l'Admin du site →
         </a>
         `,

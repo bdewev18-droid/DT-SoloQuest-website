@@ -22,7 +22,15 @@ export default function Page() {
   const ad = t.admin;
   const pages = ad.pages;
 
-  const [tab, setTab] = useState<"content" | "testers" | "backlog">("content");
+  const [tab, setTab] = useState<"content" | "testers" | "backlog">(() => {
+    if (typeof window !== "undefined") {
+      const requestedTab = new URLSearchParams(window.location.search).get("tab");
+      if (requestedTab === "testers" || requestedTab === "backlog" || requestedTab === "content") {
+        return requestedTab;
+      }
+    }
+    return "content";
+  });
   const [page, setPage] = useState("/");
   const [values, setValues] = useState<ContentMap>({});
   const valuesRef = useRef<ContentMap>({});

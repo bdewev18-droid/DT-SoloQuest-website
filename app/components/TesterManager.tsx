@@ -94,7 +94,7 @@ export function TesterManager() {
       setBusy(false);
       return;
     }
-    await supabase.functions
+    const emailRes = await supabase.functions
       .invoke("send-beta-email", {
         body: {
           action: "application_approved",
@@ -102,9 +102,17 @@ export function TesterManager() {
           displayName: applicant.display_name || normalized,
         },
       })
-      .catch(() => {});
+      .catch((err) => ({ data: null, error: err }));
     setBusy(false);
-    setNotice(`${normalized} validé et e-mail envoyé.`);
+    if (emailRes.error || emailRes.data?.ok === false) {
+      setNotice(
+        `${normalized} validé, mais erreur d'envoi d'e-mail : ${
+          emailRes.data?.error || emailRes.error?.message || "inconnue"
+        }`
+      );
+    } else {
+      setNotice(`${normalized} validé et e-mail envoyé.`);
+    }
     await load();
   };
 

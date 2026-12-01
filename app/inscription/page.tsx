@@ -29,31 +29,44 @@ export default function Page() {
     const display_name = String(f.get("display_name") || "").trim();
     const experience = String(f.get("experience") || "");
     const motivation = String(f.get("motivation") || "").trim();
-    const { error: p } = await supabase
-      .from("tester_profiles")
-      .upsert({ id: session.user.id, email: session.user.email, display_name, status: "pending" });
-    const { error: a } = await supabase
-      .from("tester_applications")
-      .upsert(
-        { user_id: session.user.id, experience, motivation },
-        { onConflict: "user_id" }
-      );
-    if (p || a) {
-      setMessage(rg.dbNotInitialized);
-    } else {
-      await supabase.functions
-        .invoke("send-beta-email", {
-          body: {
-            action: "application_received",
-            email: session.user.email,
-            displayName: display_name,
-            experience,
-            motivation,
-          },
-        })
-        .catch(() => {});
+    const normalizedEmail = (session.user.email || "").trim().toLowerCase();
+
+    const [{ error: p }, { error: a }] = await Promise.all([
+      supabase
+        .from("tester_profiles")
+        .upsert(
+          { id: session.user.id, email: normalizedEmail, display_name, status: "pending" },
+          { onConflict: "id" }
+        ),
+      supabase
+        .from("tester_applications")
+        .upsert(
+          { user_id: session.user.id, experience, motivation },
+          { onConflict: "user_id" }
+        ),
+    ]);
+
+    const emailRes = await supabase.functions
+      .invoke("send-beta-email", {
+        body: {
+          action: "application_received",
+          email: normalizedEmail,
+          displayName: display_name,
+          experience,
+          motivation,
+        },
+      })
+      .catch((err) => ({ data: null, error: err }));
+
+    const emailSent = Boolean(!emailRes.error && emailRes.data?.ok !== false);
+
+    if (!p && !a) {
       await refreshProfile();
       setMessage(rg.applicationSaved);
+    } else if (emailSent) {
+      setMessage(rg.applicationSaved);
+    } else {
+      setMessage(rg.dbNotInitialized);
     }
     setBusy(false);
   };
