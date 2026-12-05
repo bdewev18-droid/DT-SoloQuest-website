@@ -5,10 +5,8 @@ import { SiteHeader } from "../components/SiteHeader";
 import { useLanguage } from "../components/LanguageProvider";
 import { useAuth } from "../components/AuthProvider";
 
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.bdewev18.dicethronesolo";
-const PLAY_TESTING_OPTIN_URL =
-  "https://play.google.com/apps/testing/com.bdewev18.dicethronesolo";
+const PLAY_BETA_URL =
+  "https://play.google.com/apps/internaltest/4701607807472389227";
 const CONTACT_EMAIL = "bdewev18@gmail.com";
 
 export default function PlayPage() {
@@ -46,19 +44,11 @@ export default function PlayPage() {
             <div className="playCardActions">
               <a
                 className="button fire"
-                href={PLAY_STORE_URL}
+                href={PLAY_BETA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
               >
                 {pl.playStoreCta}
-              </a>
-              <a
-                className="button wire"
-                href={PLAY_TESTING_OPTIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {pl.testingOptInCta}
               </a>
             </div>
           ) : (

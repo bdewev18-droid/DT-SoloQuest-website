@@ -488,8 +488,8 @@ export const en = {
     unlockedBadge: "Beta Access Approved",
     unlockedTitle: "Download on Google Play Store",
     unlockedDesc:
-      "Your account is approved for the closed beta! You can download and update Dice Throne Solo Quest directly from Google Play.",
-    playStoreCta: "Download on Google Play Store ↗",
+      "Your account is added to the internal beta list! Open the link below to confirm your beta opt-in and install Dice Throne Solo Quest from Google Play.",
+    playStoreCta: "Confirm Beta Access & Download on Google Play ↗",
     testingOptInCta: "Join Play Store Beta Program ↗",
     lockedLinkHint:
       "The Google Play Store link will unlock here (and be sent to you by email) once you register and get approved.",
@@ -753,9 +753,9 @@ export const en = {
     remove: "Remove",
     pendingPlayTitle: "Pending Google Play Store invitations",
     bugAccessActive: "Website bug access active",
-    playStoreSent: "Play Store invite sent ✓",
-    playStorePending: "Play Store pending",
-    sendPlayStoreBtn: "Send Play Store invite",
+    playStoreSent: "Google Play confirmation sent ✓",
+    playStorePending: "Google Play pending",
+    sendPlayStoreBtn: "Send Google Play addition confirmation email",
   },
 
   adminBacklog: {

@@ -490,8 +490,8 @@ export const fr: Translations = {
     unlockedBadge: "Accès Bêta Approuvé",
     unlockedTitle: "Télécharger sur Google Play Store",
     unlockedDesc:
-      "Votre compte est validé pour la bêta fermée ! Vous pouvez télécharger et mettre à jour Dice Throne Solo Quest directement depuis Google Play.",
-    playStoreCta: "Télécharger sur Google Play Store ↗",
+      "Votre compte est ajouté à la liste bêta interne ! Ouvrez le lien ci-dessous pour valider votre accès bêta et installer Dice Throne Solo Quest depuis Google Play.",
+    playStoreCta: "Valider mon accès Bêta & Télécharger sur Google Play ↗",
     testingOptInCta: "Accepter l'invitation Bêta Play Store ↗",
     lockedLinkHint:
       "Le lien Google Play Store sera débloqué ici (et envoyé par e-mail) dès votre inscription et validation.",
@@ -741,7 +741,7 @@ export const fr: Translations = {
   testerManager: {
     badge: "Liste d'accès autorisés",
     title: "Bêta-testeurs (Site & Play Store)",
-    copy: "Les comptes inscrits via /inscription ont immédiatement accès à l'Espace Testeur (remontée de bugs). Cliquez sur « Envoyer invitation Play Store » une fois leur Gmail ajouté dans la Google Play Console.",
+    copy: "Les comptes inscrits via /inscription ont immédiatement accès à l'Espace Testeur (remontée de bugs). Cliquez sur « Envoyer l'e-mail de confirmation d'ajout dans Google Play » une fois leur Gmail ajouté dans la liste interne Google Play Console.",
     emailLabel: "Adresse Gmail du testeur",
     addTester: "Ajouter le testeur",
     invalidGmail: "Saisissez une adresse Gmail valide.",
@@ -755,9 +755,9 @@ export const fr: Translations = {
     remove: "Retirer",
     pendingPlayTitle: "Invitations Google Play Store en attente",
     bugAccessActive: "Accès Bugs Site actif",
-    playStoreSent: "Invitation Play Store envoyée ✓",
-    playStorePending: "Play Store en attente",
-    sendPlayStoreBtn: "Envoyer invitation Play Store",
+    playStoreSent: "Confirmation Google Play envoyée ✓",
+    playStorePending: "Google Play en attente",
+    sendPlayStoreBtn: "Envoyer l'e-mail de confirmation d'ajout dans Google Play",
   },
 
   adminBacklog: {

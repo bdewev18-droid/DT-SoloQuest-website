@@ -3,10 +3,8 @@ import nodemailer from "npm:nodemailer@6.9.16";
 
 const ADMIN_EMAIL = "bdewev18@gmail.com";
 const SITE_URL = "https://bdewev18-droid.github.io/DT-SoloQuest-website";
-const PLAY_STORE_URL =
-  "https://play.google.com/store/apps/details?id=com.bdewev18.dicethronesolo";
-const PLAY_TESTING_URL =
-  "https://play.google.com/apps/testing/com.bdewev18.dicethronesolo";
+const PLAY_BETA_URL =
+  "https://play.google.com/apps/internaltest/4701607807472389227";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -248,26 +246,22 @@ Deno.serve(async (req) => {
       }
 
       const approvedHtml = wrapEmailLayout(
-        "Votre accès Bêta est activé !",
-        "Bêta Fermée · Accès Validé",
+        "Votre accès Bêta Google Play est prêt !",
+        "Bêta · Confirmation d'ajout Google Play",
         `
         <p style="margin:0 0 14px;font-size:15px;color:#e2e8f0;">
           Bonjour <strong>${escapeHtml(displayName)}</strong>,
         </p>
         <p style="margin:0 0 16px;font-size:14px;color:#cbd5e1;line-height:1.6;">
-          Bonne nouvelle : votre adresse <strong>${escapeHtml(targetEmail)}</strong> vient d'être validée pour la <strong>bêta fermée de Dice Throne Solo Quest</strong> !
+          Bonne nouvelle : votre adresse <strong>${escapeHtml(targetEmail)}</strong> vient d'être ajoutée à la liste des bêta-testeurs de <strong>Dice Throne Solo Quest</strong> sur Google Play !
         </p>
         <div style="padding:16px;background:#1b1f2e;border:1px solid rgba(255,226,45,0.4);border-radius:12px;margin-bottom:18px;">
-          <p style="margin:0 0 10px;color:#ffe22d;font-weight:800;font-size:14px;">Installer l'application Android :</p>
+          <p style="margin:0 0 10px;color:#ffe22d;font-weight:800;font-size:14px;">Application disponible sur Google Play :</p>
           <p style="margin:0 0 14px;color:#cbd5e1;font-size:13.5px;line-height:1.55;">
-            1. Ouvrez d'abord le lien d'invitation bêta avec ce compte Google (${escapeHtml(targetEmail)}).<br />
-            2. Téléchargez ensuite l'application directement depuis le Google Play Store.
+            Ouvrez ce lien unique avec votre compte Google (<strong>${escapeHtml(targetEmail)}</strong>) pour valider votre entrée dans la liste bêta interne et installer l'application depuis Google Play :
           </p>
-          <a href="${PLAY_TESTING_URL}" style="display:inline-block;padding:11px 18px;background:#e2e8f0;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;margin-right:8px;margin-bottom:8px;">
-            1. Accepter l'invitation Bêta →
-          </a>
-          <a href="${PLAY_STORE_URL}" style="display:inline-block;padding:11px 18px;background:#ffe22d;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;margin-bottom:8px;">
-            2. Télécharger sur Google Play ↓
+          <a href="${PLAY_BETA_URL}" style="display:inline-block;padding:12px 20px;background:#ffe22d;color:#111827;font-weight:800;text-decoration:none;border-radius:10px;">
+            Valider mon accès Bêta &amp; Télécharger sur Google Play →
           </a>
         </div>
         <p style="margin:0;font-size:13px;color:#94a3b8;">
