@@ -1,0 +1,278 @@
+{
+  "_AuthProvider-DK2tNz73.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/AuthProvider-DK2tNz73.js",
+    "name": "AuthProvider",
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "_GameScreen-CUnki83q.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/GameScreen-CUnki83q.js",
+    "name": "GameScreen",
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "virtual:vinext-app-browser-entry",
+      "_base-path-BPdDbPTt.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "_ProtectedPage-C6xHFRGC.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/ProtectedPage-C6xHFRGC.js",
+    "name": "ProtectedPage",
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_AuthProvider-DK2tNz73.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "_SiteHeader-VG-aacu0.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/SiteHeader-VG-aacu0.js",
+    "name": "SiteHeader",
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_AuthProvider-DK2tNz73.js",
+      "app/components/LanguageProvider.tsx",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "_base-path-BPdDbPTt.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/base-path-BPdDbPTt.js",
+    "name": "base-path"
+  },
+  "_framework-C3YMEXeR.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/framework-C3YMEXeR.js",
+    "name": "framework",
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js"
+    ]
+  },
+  "_rolldown-runtime-ClqHwmF2.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/rolldown-runtime-ClqHwmF2.js",
+    "name": "rolldown-runtime"
+  },
+  "_supabase-BQP32KKF.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/supabase-BQP32KKF.js",
+    "name": "supabase"
+  },
+  "app/admin/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-CTD-Sp3Z.js",
+    "name": "page",
+    "src": "app/admin/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/ContentManager.tsx",
+      "app/components/LanguageProvider.tsx",
+      "_ProtectedPage-C6xHFRGC.js",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/components/ContentManager.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/ContentManager-CypSRNiE.js",
+    "name": "ContentManager",
+    "src": "app/components/ContentManager.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "app/components/LanguageProvider.tsx",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/components/LanguageProvider.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/LanguageProvider-BhRO2W1c.js",
+    "name": "LanguageProvider",
+    "src": "app/components/LanguageProvider.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/components/ScrollReveal.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/ScrollReveal-ClaNHkHD.js",
+    "name": "ScrollReveal",
+    "src": "app/components/ScrollReveal.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/components/SiteFooter.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/SiteFooter-qUoL_zdt.js",
+    "name": "SiteFooter",
+    "src": "app/components/SiteFooter.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "app/components/LanguageProvider.tsx",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/connexion/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-CrIdvhAF.js",
+    "name": "page",
+    "src": "app/connexion/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_AuthProvider-DK2tNz73.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_base-path-BPdDbPTt.js",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/espace-testeur/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-7QbCujCm.js",
+    "name": "page",
+    "src": "app/espace-testeur/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_AuthProvider-DK2tNz73.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_ProtectedPage-C6xHFRGC.js",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/inscription/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-IDkNe9lM.js",
+    "name": "page",
+    "src": "app/inscription/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_AuthProvider-DK2tNz73.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_base-path-BPdDbPTt.js",
+      "_supabase-BQP32KKF.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/installer/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-CCRhtbPF.js",
+    "name": "page",
+    "src": "app/installer/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/jouer/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-C9fCX2qM.js",
+    "name": "page",
+    "src": "app/jouer/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_AuthProvider-DK2tNz73.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/modes/boss-battle/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-B99meXnq.js",
+    "name": "page",
+    "src": "app/modes/boss-battle/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteHeader-VG-aacu0.js",
+      "_GameScreen-CUnki83q.js",
+      "app/components/LanguageProvider.tsx",
+      "_base-path-BPdDbPTt.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/modes/minion-rush/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-CwusW9W4.js",
+    "name": "page",
+    "src": "app/modes/minion-rush/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteHeader-VG-aacu0.js",
+      "_GameScreen-CUnki83q.js",
+      "app/components/LanguageProvider.tsx",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/modes/naxarus/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-BAopjayn.js",
+    "name": "page",
+    "src": "app/modes/naxarus/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_SiteHeader-VG-aacu0.js",
+      "app/components/LanguageProvider.tsx",
+      "_base-path-BPdDbPTt.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "app/page.tsx": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/page-B_Z5U327.js",
+    "name": "page",
+    "src": "app/page.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_SiteHeader-VG-aacu0.js",
+      "_GameScreen-CUnki83q.js",
+      "app/components/LanguageProvider.tsx",
+      "_base-path-BPdDbPTt.js",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "node_modules/vinext/dist/shims/layout-segment-context.js": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/layout-segment-context-94E1ZsZh.js",
+    "name": "layout-segment-context",
+    "src": "node_modules/vinext/dist/shims/layout-segment-context.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "virtual:vinext-app-browser-entry",
+      "_framework-C3YMEXeR.js"
+    ]
+  },
+  "virtual:vinext-app-browser-entry": {
+    "file": "DT-SoloQuest-website/_next/static/chunks/index-BpQN4s25.js",
+    "name": "index",
+    "src": "virtual:vinext-app-browser-entry",
+    "isEntry": true,
+    "imports": [
+      "_rolldown-runtime-ClqHwmF2.js",
+      "_framework-C3YMEXeR.js"
+    ],
+    "dynamicImports": [
+      "virtual:vinext-app-browser-entry",
+      "app/modes/boss-battle/page.tsx",
+      "node_modules/vinext/dist/shims/layout-segment-context.js",
+      "app/modes/minion-rush/page.tsx",
+      "app/inscription/page.tsx",
+      "app/components/LanguageProvider.tsx",
+      "app/page.tsx",
+      "app/components/SiteFooter.tsx",
+      "app/modes/naxarus/page.tsx",
+      "app/admin/page.tsx",
+      "app/components/ContentManager.tsx",
+      "app/components/ScrollReveal.tsx",
+      "app/installer/page.tsx",
+      "app/jouer/page.tsx",
+      "app/connexion/page.tsx",
+      "app/espace-testeur/page.tsx",
+      "_AuthProvider-DK2tNz73.js"
+    ]
+  }
+}
